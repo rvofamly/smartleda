@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Laegenotes"
+version = "1.0.0"
+id = "artifacts/khaleda-notes"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20329
+
+[services.development]
+run = "pnpm --filter @workspace/khaleda-notes run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/khaleda-notes", "run", "build" ]
+publicDir = "artifacts/khaleda-notes/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20329"
+BASE_PATH = "/"
